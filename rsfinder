@@ -1,0 +1,22 @@
+local TeleportService = game:GetService("TeleportService")
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+local button = script.Parent
+
+button.Text = "START"
+
+local busy = false
+
+button.MouseButton1Click:Connect(function()
+	if busy then return end
+	busy = true
+
+	button.Text = "HOPPING..."
+	task.wait(1.2)
+
+	button.Text = "DONE!"
+	task.wait(0.4)
+
+	TeleportService:Teleport(game.PlaceId, player)
+end)
